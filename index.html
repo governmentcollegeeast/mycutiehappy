@@ -1,19 +1,29 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Happy Birthday Mishti ♡</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#120d20" />
+    <meta
+      name="description"
+      content="A little world made with love, just for you."
+    />
+    <title>My Cutie Happy Space ♡</title>
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Pacifico&display=swap");
       :root {
-        --b: #0d070e;
-        --p: #20111b;
-        --p2: #291522;
-        --pink: #f05b86;
-        --light: #fff3f7;
-        --muted: #c2a9b7;
-        --line: #402838;
+        --bg: #100b1b;
+        --panel: #1c142b;
+        --panel2: #251a37;
+        --pink: #ff8fbd;
+        --pink2: #ffc1dc;
+        --lav: #c9b4ff;
+        --cream: #fff3f8;
+        --muted: #c7b8d2;
+        --line: #ffffff1c;
+        --gold: #ffe2a8;
       }
       * {
         box-sizing: border-box;
@@ -24,839 +34,754 @@
       body {
         margin: 0;
         background:
-          radial-gradient(circle at 20% 0, #40142e, transparent 28%),
-          radial-gradient(circle at 90% 10%, #341328, transparent 25%),
-          linear-gradient(145deg, #100810, #09060b);
-        color: var(--light);
-        font-family: "DM Sans", sans-serif;
+          radial-gradient(ellipse at 20% 0%, #3a1d48 0, transparent 38%),
+          radial-gradient(ellipse at 90% 35%, #2a1c49 0, transparent 35%),
+          var(--bg);
+        color: var(--cream);
+        font-family: ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+        min-height: 100vh;
+        overflow-x: hidden;
       }
-      body:before {
-        content: "";
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+      button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 4px;
+      }
+      .stars {
         position: fixed;
         inset: 0;
         pointer-events: none;
-        opacity: 0.13;
-        background-image: radial-gradient(#fff 1px, transparent 1px);
-        background-size: 34px 34px;
+        opacity: 0.45;
+        background-image:
+          radial-gradient(2px 2px at 20px 30px, #fff 50%, transparent 55%),
+          radial-gradient(1px 1px at 90px 80px, #ffd5e8 50%, transparent 55%),
+          radial-gradient(1.5px 1.5px at 150px 20px, #fff 50%, transparent 55%);
+        background-size: 190px 130px;
+        z-index: 0;
       }
-      .nav {
-        position: sticky;
-        top: 0;
-        z-index: 9;
-        padding: 15px 5%;
+      .wrap {
+        width: min(920px, 92%);
+        margin: auto;
+        position: relative;
+        z-index: 1;
+      }
+      .topbar {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: #100810dd;
-        backdrop-filter: blur(18px);
-        border-bottom: 1px solid #2c1d28;
+        padding: 22px 0;
+        color: var(--muted);
+        font-size: 0.85rem;
       }
-      .logo {
-        font: 23px Pacifico;
-        color: #fff;
+      .brand {
+        color: var(--pink2);
+        font-weight: 800;
+        letter-spacing: 0.04em;
       }
-      .logo span {
-        color: #ff91ad;
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 8px 12px;
+        background: #ffffff08;
       }
-      .links {
-        display: flex;
-        gap: 20px;
+      .screen {
+        display: none;
+        min-height: calc(100svh - 90px);
+        padding: 34px 0 60px;
         align-items: center;
+        justify-content: center;
       }
-      .links a {
-        color: #c8afbd;
-        text-decoration: none;
-        font-size: 13px;
+      .screen.active {
+        display: flex;
+        animation: appear 0.55s ease both;
+      }
+      .inner {
+        width: 100%;
+        text-align: center;
+      }
+      .eyebrow {
+        color: var(--pink);
+        text-transform: uppercase;
+        letter-spacing: 0.2em;
+        font-size: 0.72rem;
+        font-weight: 800;
+      }
+      .hero h1 {
+        font-size: clamp(2.7rem, 8vw, 5.8rem);
+        line-height: 0.98;
+        margin: 18px 0;
+        color: var(--cream);
+        letter-spacing: -0.055em;
+      }
+      .gradient {
+        background: linear-gradient(
+          100deg,
+          var(--pink2),
+          var(--lav),
+          var(--gold)
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: clamp(1rem, 2.8vw, 1.2rem);
+        line-height: 1.7;
+        max-width: 620px;
+        margin: 18px auto 28px;
       }
       .btn {
         border: 0;
-        background: var(--pink);
-        color: #fff;
-        padding: 12px 20px;
         border-radius: 999px;
-        cursor: pointer;
+        padding: 14px 23px;
+        background: linear-gradient(110deg, #ff91bd, #c5a5ff);
+        color: #27142e;
+        font-weight: 900;
+        box-shadow: 0 10px 30px #ff8fbd2a;
+        transition:
+          transform 0.2s,
+          filter 0.2s;
       }
-      .hero {
-        min-height: 750px;
-        display: grid;
-        place-items: center;
-        text-align: center;
-        padding: 80px 22px;
-        position: relative;
+      .btn:hover {
+        transform: translateY(-3px);
+        filter: brightness(1.08);
       }
-      .hero > div {
-        max-width: 900px;
-      }
-      .eyebrow,
-      .kicker {
-        letter-spacing: 4px;
-        text-transform: uppercase;
-        font-size: 11px;
-        color: #a98a9d;
-      }
-      .hero h1 {
-        font: 600 clamp(70px, 13vw, 150px)/0.78 "Cormorant Garamond";
-        margin: 25px 0;
-      }
-      .hero h1 em {
-        display: block;
-        font: normal 0.55em Pacifico;
-        color: #ff86a7;
-        margin-top: 25px;
-      }
-      .hero p {
-        max-width: 680px;
-        margin: 30px auto;
-        color: var(--muted);
-        line-height: 1.85;
-      }
-      .heart {
-        position: absolute;
-        color: #df527e;
-        font-size: 30px;
-        animation: f 5s ease-in-out infinite;
-      }
-      .h1 {
-        left: 8%;
-        top: 25%;
-      }
-      .h2 {
-        right: 9%;
-        top: 32%;
-        animation-delay: 1s;
-      }
-      .h3 {
-        left: 15%;
-        bottom: 15%;
-        animation-delay: 2s;
-      }
-      .h4 {
-        right: 15%;
-        bottom: 10%;
-        animation-delay: 3s;
-      }
-      @keyframes f {
-        50% {
-          transform: translateY(-18px) rotate(8deg);
-        }
-      }
-      .section {
-        max-width: 1150px;
-        margin: auto;
-        padding: 90px 24px;
-      }
-      .section h2 {
-        text-align: center;
-        font: 600 58px/1 "Cormorant Garamond";
-        margin: 12px 0 20px;
-      }
-      .intro {
-        text-align: center;
-        max-width: 720px;
-        margin: 0 auto 40px;
-        color: var(--muted);
-        line-height: 1.8;
-      }
-      .card,
-      .reason,
-      .promisebox,
-      .manglik {
-        background: linear-gradient(145deg, #281521, #140b13);
+      .btn.secondary {
+        background: #ffffff0d;
+        color: var(--cream);
         border: 1px solid var(--line);
-        border-radius: 28px;
+        box-shadow: none;
       }
-      .card {
-        padding: 50px;
-        box-shadow: 0 30px 80px #0005;
-      }
-      .wish {
-        font: 40px Pacifico;
-        text-align: center;
-        color: #ff82a5;
-      }
-      .card p,
-      .letter p {
-        font: 23px/1.65 "Cormorant Garamond";
-        max-width: 850px;
-        margin: 17px auto;
-        color: #f0d9e3;
-      }
-      .sig {
-        text-align: center;
-        font: 20px Pacifico;
-        color: #ef83a3;
-        margin-top: 25px;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 17px;
-      }
-      .reason {
-        padding: 28px;
-        min-height: 200px;
-      }
-      .reason b {
-        font: 40px "Cormorant Garamond";
-        color: #82566b;
-      }
-      .reason h3 {
-        font: 28px "Cormorant Garamond";
-        margin: 8px 0;
-      }
-      .reason p {
+      .tiny {
+        font-size: 0.83rem;
         color: var(--muted);
-        line-height: 1.7;
-      }
-      .gallery {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 14px;
-      }
-      .photo {
-        height: 310px;
-        border-radius: 22px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        cursor: pointer;
-      }
-      .photo img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        transition: 0.5s;
-      }
-      .photo:hover img {
-        transform: scale(1.05);
-      }
-      .tall {
-        height: 390px;
-      }
-      .wide {
-        grid-column: span 2;
-      }
-      .note {
-        text-align: center;
-        color: #7f6878;
-        font-size: 12px;
-        margin-top: 15px;
-      }
-      .kiss {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 28px;
-        align-items: center;
-      }
-      .kissimg {
-        height: 540px;
-        border-radius: 25px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-      }
-      .kissimg img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-      }
-      .kiss h3 {
-        font: 42px Pacifico;
-        color: #ff86a7;
-      }
-      .kiss p {
-        color: var(--muted);
-        line-height: 1.9;
-      }
-      .highlight {
-        font: 28px/1.45 "Cormorant Garamond";
-        color: #f3d5e1 !important;
-      }
-      .promisebox {
-        padding: 38px;
-      }
-      .promises {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      .promise {
-        padding: 20px;
-        background: #180d15;
-        border: 1px solid #3b2733;
-        border-radius: 16px;
-      }
-      .promise b {
-        color: #f4d9e3;
-      }
-      .promise p {
-        margin: 6px 0 0;
-        color: #a996a3;
-        line-height: 1.6;
-        font-size: 14px;
-      }
-      .manglik {
-        text-align: center;
-        padding: 45px;
-      }
-      .manglik h3 {
-        font: 43px "Cormorant Garamond";
-        margin: 12px;
-      }
-      .manglik p {
-        max-width: 750px;
-        margin: auto;
-        color: var(--muted);
-        line-height: 1.8;
-      }
-      .joke {
-        font: 26px "Cormorant Garamond";
-        color: #f0bfd1;
-        margin-top: 20px;
-      }
-      .letter {
-        background: #f8e9ed;
-        color: #412532;
-        border-radius: 22px;
-        padding: 50px;
-      }
-      .letter h3 {
-        font: 36px Pacifico;
-        color: #a52851;
-        margin-top: 0;
-      }
-      .letter p {
-        color: #412532;
-      }
-      .letter .sig {
-        text-align: right;
+        margin-top: 18px;
       }
       .envelope {
-        width: 180px;
-        height: 125px;
-        margin: 30px auto;
+        width: 150px;
+        height: 112px;
+        margin: 26px auto 20px;
         position: relative;
-        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-size: 4.2rem;
+        filter: drop-shadow(0 14px 22px #0005);
+        animation: bob 2.5s ease-in-out infinite;
       }
-      .envbody {
-        position: absolute;
-        inset: 0;
-        background: #d65278;
-        border-radius: 10px;
-      }
-      .flap {
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 0;
-        height: 75px;
-        background: #ef7898;
-        clip-path: polygon(0 0, 100% 0, 50% 100%);
-        transform-origin: top;
-        transition: 0.7s;
-        z-index: 2;
-      }
-      .envelope.open .flap {
-        transform: rotateX(180deg);
-      }
-      .eh {
-        position: absolute;
-        z-index: 3;
-        left: 50%;
-        top: 42%;
-        transform: translate(-50%, -50%);
-        font-size: 30px;
-      }
-      .secret {
-        display: none;
-        max-width: 700px;
-        margin: auto;
-        padding: 25px;
-        background: #24131e;
+      .card {
+        background: linear-gradient(145deg, #ffffff12, #ffffff06);
         border: 1px solid var(--line);
-        border-radius: 18px;
-        color: #d9bfcb;
-        line-height: 1.8;
+        border-radius: 28px;
+        padding: clamp(22px, 5vw, 42px);
+        box-shadow: 0 24px 70px #0004;
+        backdrop-filter: blur(12px);
       }
-      .secret.show {
+      .card h2 {
+        font-size: clamp(1.7rem, 5vw, 2.6rem);
+        margin: 10px 0 14px;
+      }
+      .card p {
+        color: #eaddea;
+        line-height: 1.85;
+        font-size: clamp(1rem, 2.5vw, 1.12rem);
+        margin: 0 auto;
+        max-width: 720px;
+      }
+      .choices {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        max-width: 650px;
+        margin: 28px auto;
+      }
+      .choice {
+        background: #ffffff0a;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 20px 14px;
+        color: var(--cream);
+        font-weight: 750;
+        min-height: 92px;
+        transition: 0.2s;
+      }
+      .choice:hover,
+      .choice:focus {
+        background: #ff8fbd20;
+        border-color: #ff9bc5;
+        transform: translateY(-3px);
+      }
+      .choice span {
+        display: block;
+        font-size: 1.7rem;
+        margin-bottom: 8px;
+      }
+      .progress {
+        height: 5px;
+        border-radius: 9px;
+        background: #ffffff18;
+        overflow: hidden;
+        margin: 0 auto 26px;
+        max-width: 520px;
+      }
+      .progress i {
+        display: block;
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, var(--pink), var(--lav));
+        transition: width 0.4s;
+      }
+      .letter {
+        text-align: left;
+      }
+      .letter h2 {
+        text-align: center;
+      }
+      .letter p {
+        max-width: none;
+        margin: 0 0 17px;
+      }
+      .letter .highlight {
+        color: var(--pink2);
+        font-weight: 800;
+      }
+      .reveal {
+        font-size: clamp(1.6rem, 5vw, 2.8rem);
+        font-weight: 900;
+        line-height: 1.3;
+        color: var(--pink2);
+        margin: 22px auto;
+        max-width: 700px;
+      }
+      .three {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin: 25px auto;
+        max-width: 650px;
+      }
+      .three div {
+        padding: 18px 10px;
+        border-radius: 20px;
+        background: #ffffff0b;
+        border: 1px solid var(--line);
+      }
+      .three b {
+        display: block;
+        color: var(--pink2);
+        font-size: 1.1rem;
+        letter-spacing: 0.08em;
+      }
+      .three small {
+        display: block;
+        color: var(--muted);
+        margin-top: 7px;
+      }
+      .videoBox {
+        max-width: 760px;
+        margin: 25px auto 0;
+        padding: 12px;
+        border: 1px solid #ffffff25;
+        border-radius: 25px;
+        background: #0005;
+      }
+      .videoBox video {
+        width: 100%;
+        max-height: 65vh;
+        border-radius: 16px;
+        background: #09060f;
         display: block;
       }
-      .secret strong {
-        color: #ff7e9e;
+      .videoHint {
+        color: var(--muted);
+        font-size: 0.88rem;
+        margin: 12px 0 0;
       }
-      .final {
-        text-align: center;
-        padding: 115px 20px;
-        background: radial-gradient(circle, #3a1729, #0d080e 65%);
-        border-top: 1px solid #2c1c27;
-      }
-      .final h2 {
-        font: normal clamp(45px, 8vw, 88px) Pacifico;
-        color: #ff789b;
-      }
-      .final p {
-        font: 27px "Cormorant Garamond";
-        color: #e2c8d4;
-      }
-      .mrs {
-        font: 45px "Cormorant Garamond";
-      }
-      .mrs span {
-        color: #ff86a7;
-      }
-      footer {
-        text-align: center;
-        padding: 25px;
-        color: #755e6e;
-        font-size: 12px;
-      }
-      .modal {
-        position: fixed;
-        inset: 0;
-        z-index: 20;
-        background: #050308ee;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-      }
-      .modal.show {
+      .navrow {
         display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 28px;
       }
-      .modal img {
-        max-width: 95%;
-        max-height: 88%;
-        border-radius: 16px;
+      .footer {
+        color: #a995b5;
+        text-align: center;
+        padding: 25px 0 35px;
+        font-size: 0.8rem;
       }
-      .close {
-        position: absolute;
-        right: 20px;
-        top: 15px;
-        background: #fff2;
-        color: #fff;
-        border: 0;
-        border-radius: 50%;
-        font-size: 30px;
-        width: 45px;
-        height: 45px;
+      .heart {
+        position: fixed;
+        bottom: -30px;
+        z-index: 5;
+        pointer-events: none;
+        animation: floatUp 4s linear forwards;
+        font-size: 20px;
       }
-      @media (max-width: 800px) {
-        .links {
-          display: none;
+      .tapnote {
+        color: var(--gold);
+        font-size: 0.9rem;
+        margin-top: 20px;
+      }
+      .hidden {
+        display: none !important;
+      }
+      @keyframes appear {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
         }
-        .grid,
-        .gallery {
-          grid-template-columns: 1fr 1fr;
-        }
-        .wide {
-          grid-column: span 2;
-        }
-        .kiss {
-          grid-template-columns: 1fr;
-        }
-        .promises {
-          grid-template-columns: 1fr;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
       }
-      @media (max-width: 520px) {
-        .grid,
-        .gallery {
-          grid-template-columns: 1fr;
+      @keyframes bob {
+        50% {
+          transform: translateY(-10px) rotate(3deg);
         }
-        .wide {
-          grid-column: auto;
+      }
+      @keyframes floatUp {
+        to {
+          transform: translateY(-110vh) rotate(25deg);
+          opacity: 0;
         }
-        .section {
-          padding: 65px 18px;
+      }
+      @media (max-width: 560px) {
+        .topbar {
+          padding: 16px 0;
         }
-        .section h2 {
-          font-size: 45px;
+        .screen {
+          min-height: calc(100svh - 70px);
+          padding: 20px 0 42px;
+        }
+        .choices {
+          gap: 10px;
+        }
+        .choice {
+          padding: 16px 9px;
+          font-size: 0.92rem;
+        }
+        .three {
+          gap: 7px;
+        }
+        .three div {
+          padding: 15px 5px;
+        }
+        .three b {
+          font-size: 0.95rem;
         }
         .card {
-          padding: 30px 20px;
+          border-radius: 23px;
         }
-        .card p {
-          font-size: 20px;
+        .navrow .btn {
+          flex: 1;
+          min-width: 130px;
         }
-        .hero {
-          min-height: 650px;
-        }
-        .kissimg {
-          height: 370px;
-        }
-        .letter {
-          padding: 30px 20px;
-        }
-        .letter p {
-          font-size: 20px;
-        }
-        .manglik {
-          padding: 30px 18px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
         }
       }
     </style>
   </head>
   <body>
-    <nav class="nav">
-      <div class="logo">♡ mycutiehappy<span>.space</span></div>
-      <div class="links">
-        <a href="#wish">Birthday</a><a href="#memories">Memories</a
-        ><a href="#promises">Promises</a><a href="#letter">Letter</a
-        ><button class="btn" id="topLove">I Love You ♡</button>
-      </div>
-    </nav>
-    <header class="hero">
-      <span class="heart h1">♡</span><span class="heart h2">♥</span
-      ><span class="heart h3">♡</span><span class="heart h4">♥</span>
-      <div>
-        <div class="eyebrow">18 October • Her day • My favourite day</div>
-        <h1>Happy Birthday<em>MERI JAAN ♡</em></h1>
-        <p>
-          Today the world celebrates the girl who became my favourite person, my
-          pookie, my shona, my peace,MY happiest place — all at
-          once.
-        </p>
-        <button
-          class="btn"
-          onclick="
-            document
-              .querySelector('#wish')
-              .scrollIntoView({ behavior: 'smooth' })
-          "
-        >
-          Come read what your pookie wrote ↓
-        </button>
-      </div>
-    </header>
-    <section class="section" id="wish">
-      <div class="kicker">For the girl I call</div>
-      <h2>My Babu. Meri Jaan. Mera Bacha.</h2>
-      <div class="card">
-        <div class="wish">Happy Birthday, JAANU ♡</div>
-        <p>
-          18 October isn't just your birthday anymore. It's the day my favourite
-          human came into this world.
-        </p>
-        <p>
-          You are my <b>pyaar, shona, kaka, pookie, meri jaan</b> and also the
-          person who makes me laugh at the sad moments(you know it recently).
-        </p>
-        <p>
-          We are literally the same same kind of stupid. That's probably why
-          we're so good together. 😂❤️
-        </p>
-        <p>
-          I hope this year gives you the happiness you deserve — and I hope I
-          get to be there for a very, very long time while you collect it.
-        </p>
-        <div class="sig">Your pookie, always ♡</div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="kicker">A scientifically accurate list</div>
-      <h2>Reasons You're My Favourite Human</h2>
-      <div class="grid">
-        <div class="reason">
-          <b>01</b>
-          <h3>Your smile.</h3>
-          <p>
-            It can completely change my mood. Annoyingly powerful. Completely
-            unfair.
-          </p>
-        </div>
-        <div class="reason">
-          <b>02</b>
-          <h3>Our stupidity.</h3>
-          <p>
-            Same same. Stupid stupid. Somehow our nonsense is my favourite part
-            of us.
-          </p>
-        </div>
-        <div class="reason">
-          <b>03</b>
-          <h3>You call me Baiya.</h3>
-          <p>
-            Still processing how the girl I want to marry decided “Baiya” was
-            reasonable. 😂
-          </p>
-        </div>
-        <div class="reason">
-          <b>04</b>
-          <h3>My Barbie.</h3>
-          <p>
-            You call me Barbie, I call you my cutie. Our naming department is
-            elite.
-          </p>
-        </div>
-        <div class="reason">
-          <b>05</b>
-          <h3>You let me care.</h3>
-          <p>
-            I love checking on you, looking after you and remembering the little
-            things.
-          </p>
-        </div>
-        <div class="reason">
-          <b>06</b>
-          <h3>You feel like home.</h3>
-          <p>
-            Some people become memories. Somehow, you became a place I want to
-            keep coming back to.
-          </p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="memories">
-      <div class="kicker">Our little universe</div>
-      <h2>Us, Being Us ♡</h2>
-      <p class="intro">
-        I've left six beautiful spaces for our memories. 
-      </p>
-      <div class="gallery">
-        <div class="photo tall">
-          <img src="photos/1.jpeg" alt="Memory 1" />
-        </div>
-        <div class="photo"><img src="photos/3.jpeg" alt="Memory 2" /></div>
-        <div class="photo"><img src="photos/2.jpeg" alt="Memory 3" /></div>
-        <div class="photo"><img src="photos/4.jpeg" alt="Memory 4" /></div>
-        <div class="photo"><img src="photos/5.jpeg" alt="Memory 5" /></div>
-        
-      </div>
-      <div class="note">Click any photo to view it larger.</div>
-    </section>
-    <section class="section">
-      <div class="kicker">A very important photograph</div>
-      <h2>That Little Kiss ♡</h2>
-      <div class="kiss">
-        <div class="kissimg">
-          <img src="photos/kiss.jpeg" alt="Our kiss photo" />
-        </div>
-        <div>
-          <h3>My favourite kind of moment.</h3>
-          <p class="highlight">
-            “Some pictures are just pictures. Some become memories I want to
-            keep forever.”
-          </p>
-          <p>
-            This one is for that photo — the one where I look at you and think,
-            “haan, this is my girl."
-          </p>
-        </div>
-      </div>
-    </section>
-    <section class="section" id="promises">
-      <div class="kicker">Not just birthday wishes</div>
-      <h2>The Things I Want To Keep Promising You</h2>
-      <div class="promisebox">
-        <div class="promises">
-          <div class="promise">
-            <b>♡ I will choose you.</b>
-            <p>Not only on easy days. I want to keep choosing us as we grow.</p>
+    <div class="stars"></div>
+    <div class="wrap">
+      <header class="topbar">
+        <div class="brand">♡ MY CUTIE HAPPY SPACE</div>
+        <div class="pill" id="stepLabel">a little surprise for you</div>
+      </header>
+      <main>
+        <section class="screen active" id="s0">
+          <div class="inner hero">
+            <div class="eyebrow">made with a whole lot of love</div>
+            <div class="envelope">💌</div>
+            <h1>Heyyy <span class="gradient">meri jaan</span> 🥹</h1>
+            <p class="sub">
+              I made a tiny little world for you. No rush okay? Just tap your
+              way through it… every little thing here is for my favourite
+              person. 🎀
+            </p>
+            <button class="btn" onclick="go(1)">
+              Open your little surprise ♡
+            </button>
+            <div class="tiny">
+              <!-- best experienced with sound on if you add your video at the end ♡ -->
+            </div>
           </div>
-          <div class="promise">
-            <b>♡ I will take care of you.</b>
-            <p>
-              I'll keep being the person who asks if you've eaten, reached
-              safely and are okay.
+        </section>
+        <section class="screen" id="s1">
+          <div class="inner">
+            <div class="eyebrow">first things first</div>
+            <div class="card">
+              <div style="font-size: 3rem">🐻‍❄️💗</div>
+              <h2>Before we begin…</h2>
+              <p>
+                I have one tiny question for you. Are you ready to be pampered,
+                appreciated and reminded how much you mean to someone? 😭
+              </p>
+              <div class="choices">
+                <button class="choice" onclick="go(2)">
+                  <span>🥹</span>Obviously yes!</button
+                ><button class="choice" onclick="go(2)">
+                  <span>🎀</span>YESSSS, open it!
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="screen" id="s2">
+          <div class="inner">
+            <div class="eyebrow">a little reminder</div>
+            <div class="card">
+              <div style="font-size: 3rem">🧸🌷</div>
+              <h2>You are someone's favourite person</h2>
+              <p>
+                Not just on special days. Not just when everything is perfect.
+                In the random little moments too. Your smile, your talks, your
+                efforts, your tiny demands and even your cute russi hoyi shakal…
+                all of it matters to me. 😂❤️
+              </p>
+              <div class="navrow">
+                <button class="btn" onclick="go(3)">Tell me moreee →</button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="screen" id="s3">
+          <div class="inner">
+            <div class="eyebrow">choose a little door</div>
+            <h2 style="font-size: clamp(1.8rem, 5vw, 2.7rem)">
+              What should we open next? 💗
+            </h2>
+            <p class="sub">Every door has a little piece of my heart inside.</p>
+            <div class="choices">
+              <button class="choice" onclick="go(4)">
+                <span>🥹</span>What you mean to me</button
+              ><button class="choice" onclick="go(5)">
+                <span>🤝</span>My 3R promise</button
+              ><button class="choice" onclick="go(6)">
+                <span>🏡</span>Our little future</button
+              ><button class="choice" onclick="go(7)">
+                <span>💌</span>A letter for you
+              </button>
+            </div>
+          </div>
+        </section>
+        <section class="screen" id="s4">
+          <div class="inner">
+            <div class="card">
+              <div style="font-size: 2.5rem">🥹❤️</div>
+              <h2>What you mean to me</h2>
+              <p>
+                Yrr bbyyyyy meinu schi ni pta kitho shuru kra te kithhe khatam
+                kra kyoki tuhade bare likhan baith java na taa kitaab chdo
+                granth likh dva tuhade tee 🥹❤️. Pta ni tuc kida ehna change
+                hoye o mere nal kida apne aap nu mere agge ehna khol ditta kida
+                meinu ehna apna bna lya 🫂. Ajj jdd mein tuhade efforts dekhda
+                tuhadi care dekhda tuhade pyar nu feel krda na taa schi dil bhrr
+                anda. Ik time c jdd mein sirf eh sochda c ki kash tuc meinu
+                samjho kash tuc mere nal emotionally attach hovo kash tuc vi
+                meinu ohna hi chaho jinna mein tuhanu chahna. Te ajj dekho yrr
+                tuc kinna pyar krde o kinna special feel krvande o kinna apna
+                samjhde o 😭🧿.
+              </p>
+              <div class="navrow">
+                <button class="btn secondary" onclick="go(3)">← Back</button
+                ><button class="btn" onclick="go(5)">
+                  Next little promise →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="screen" id="s5">
+          <div class="inner">
+            <div class="eyebrow">three little words that mean everything</div>
+            <div class="card">
+              <div style="font-size: 2.5rem">🤍</div>
+              <h2>My promise to you</h2>
+              <p>
+                Ik vaada krna chahnda tuhade nal ki mein hmesha tuhade 3R da
+                khyaal rkhuga. Not just words bby. I want you to feel these in
+                the way I treat you every single day.
+              </p>
+              <div class="three">
+                <div>
+                  <b>REASSURANCE</b
+                  ><small
+                    >You'll never have to guess how much you matter.</small
+                  >
+                </div>
+                <div>
+                  <b>RESPECT</b
+                  ><small>Your choices, dreams and individuality.</small>
+                </div>
+                <div>
+                  <b>REGARD</b
+                  ><small>Your feelings will always have value.</small>
+                </div>
+              </div>
+              <p>
+                Mein perfect ni aa galtiya hongiya prr ik gl pakki aa mein
+                tuhade pyar di kadar krni ni chhaduga. Mein tuhanu hmesha eh
+                feel krvauga ki tuc mere lyi kinni special o 🫂❤️.
+              </p>
+              <div class="navrow">
+                <button class="btn secondary" onclick="go(3)">← Back</button
+                ><button class="btn" onclick="go(6)">
+                  Show me our future →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="screen" id="s6">
+          <div class="inner">
+            <div class="eyebrow">a little dream of mine</div>
+            <div class="card">
+              <div style="font-size: 2.7rem">🏡💍</div>
+              <h2>One day… <span class="gradient">Mrs Manocha</span></h2>
+              <p>
+                Mein tuhanu meri Mrs Manocha bnaake rkhna chahnda bbyyyy 😭💍❤️.
+                Mere ghrde tuhanu bhot bhot pyaar krnge. Mein tuhanu sirf apni
+                wife ni bnana chahnda mein tuhanu apne pure parivaar da pyara
+                hissa bnauna chahnda 🥹🧿. Mein chahna tuc mere ghr ch eda rvo
+                jida tuc apne ghr ch rehnde o bina kise hesitation bina kise
+                darr de apni har gl keh sako.
+              </p>
+              <p style="margin-top: 16px">
+                Tuhade nal birthdays celebrate krne aa anniversaries celebrate
+                krniya aa random gifts dene aa flowers leke aune aa letters
+                likhne aa long long calls krniya aa. Mein hmesha tuhanu date
+                krna chahna hmesha tuhade te crush rkhna chahna te hmesha tuhanu
+                pamper krna chahna 😂❤️.
+              </p>
+              <div class="navrow">
+                <button class="btn secondary" onclick="go(3)">← Back</button
+                ><button class="btn" onclick="go(7)">
+                  Read my whole letter →
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="screen" id="s7">
+          <div class="inner">
+            <div class="eyebrow">from my heart to yours</div>
+            <article class="card letter">
+              <h2>For my jaan, my whole world 💌</h2>
+              <p>
+                Yrr bbyyyyy 😭❤️ meinu schi ni pta kitho shuru kra te kithhe
+                khatam kra kyoki tuhade bare likhan baith java na taa kitaab
+                chdo granth likh dva tuhade tee 🥹❤️. Pta ni tuc kida ehna
+                change hoye o mere nal kida apne aap nu mere agge ehna khol
+                ditta kida meinu ehna apna bna lya 🫂. Yrr ajj jdd mein tuhade
+                efforts dekhda tuhadi care dekhda tuhade pyar nu feel krda na
+                taa schi dil bhrr anda 🥹❤️. Ik time c jdd mein sirf eh sochda c
+                ki kash tuc meinu samjho kash tuc mere nal emotionally attach
+                hovo kash tuc vi meinu ohna hi chaho jinna mein tuhanu chahna.
+                Te ajj dekho yrr tuc kinna pyar krde o kinna special feel
+                krvande o kinna apna samjhde o 😭🧿. Jida tuc meinu khud nu
+                meinu saunpya hai jida trust kita hai jida pyar kita hai jida
+                mere vste efforts krde o na mein schi ohna cheeja di kadar
+                shabda ch ni kr skda 🥹. Meinu ajj feel hunda ki yes someone
+                actually loves me someone actually wants me someone mere aun nal
+                khush hunda someone mere nal apni life diyan chotiya vaddiyaa
+                glla share krna chahnda ❤️. Tuhade nal mein sirf loved ni feel
+                krda mein wanted feel krda mein important feel krda mein special
+                feel krda te sabb toh vaddi gl mein tuhade nal secure feel krda
+                va 🫂❤️.
+              </p>
+              <p>
+                Yrr mein sabb gvaa chuka zindagi ch bhot kujh dekhya bhot kujh
+                gvaaya prr ajj tuhanu paake mein apne aap nu duniya da sabb toh
+                ameer insaan samjhda 🥹❤️.
+                <span class="highlight"
+                  >I am the richest person after losing everything because I
+                  have you.</span
+                >
+                Meinu hor ki chahida yrr jdd meri jaan mere nal aa mera kaka
+                mera shona mera bby meri gugu mera bubu mera bchaa meri dunia
+                mera sansaar mere kol aa 😭❤️🧿. Mein schi bhot lucky aa te
+                tuhade pyar di kadar shyd mein lafza ch kdi puri ni kr pauga.
+              </p>
+              <p>
+                Ik vaada krna chahnda tuhade nal ki mein hmesha tuhade 3R da
+                khyaal rkhuga REASSURANCE RESPECT te REGARD 🥹❤️. Mein tuhanu
+                hmesha reassure kruga ki tuc mere lyi kinne important o kinna
+                pyar krda mein tuhanu kdi apne pyar te doubt ni hon dauga.
+                Tuhadi hmesha respect kruga tuhade decisions tuhade dreams
+                tuhadi individuality har cheej di te regard ehna ki tuc kdi apne
+                aap nu mere nal ghat feel na kro. Mein tuhanu bhot bhot bhot
+                pyaar kruga yrrr te sirf ajj ni hmesha har din tuhanu eh feel
+                krvauga ki tuc mere lyi kinni special o 🫂❤️.
+              </p>
+              <p>
+                Mein perfect ni aa galtiya hongiya kdi mein gussa kruga kdi tuc
+                russ jaoge prr ik gl pakki aa mein kdi tuhade pyar di kadar krni
+                ni chhaduga. Mein tuhanu manana chahna tuhanu hasana chahna
+                tuhade favourite food toh laike tuhadiyan chotiya chotiya
+                pasandaa tk sabb yaad rkhna chahna 🥹. Tuhade toys tuhadiyan
+                cheeja tuhade favourite snacks tuhade gifts tuhadi shopping
+                tuhadiyan cute cute demands sabb puriya krniya yrrr 😂🎀❤️. Mein
+                chahna tuhadi life ch ena pyar hove ki tuc kdi kise cheej di
+                kami feel na kro.
+              </p>
+              <p>
+                Mein tuhanu meri Mrs Manocha bnaake rkhna chahnda bbyyyy 😭💍❤️.
+                Tuhanu ena pyaar dena chahnda ki tuc apni life de har phase ch
+                piche mudke dekho te tuhanu feel hove ki haa yrr Ansh ne meinu
+                schi bhot pyaar kita. Mere ghrde tuhanu bhot bhot pyaar krnge
+                mein tuhanu sirf apni wife ni bnana chahnda mein tuhanu apne
+                pure parivaar da pyara hissa bnauna chahnda 🥹🧿. Mein chahna
+                tuc mere ghr ch eda rvo jida tuc apne ghr ch rehnde o bina kise
+                hesitation bina kise darr de apni har gl keh sako.
+              </p>
+              <p>
+                Mein tuhadi life dreamy bnani aa yrrr 🥹❤️ koi filmy vaada ni kr
+                reha ki kdi problems ni angiya prr vaada aa ki problems ch tuc
+                kalle ni hovoge. Tuhade nal birthdays celebrate krne aa
+                anniversaries celebrate krniya aa random gifts dene aa bina kise
+                occasion toh flowers leke ane aa letters likhne aa long long
+                calls krniya aa late night glla krniya aa te har roz tuhanu
+                dassna aa ki I love you 🌷💌. Mein kdi izhaar krna ni chhaduga
+                yrrr kyoki mein ni chahnda ki viah toh baad ya time de nal tuc
+                eh sochna shuru kro ki hun pehla varga pyar ni reha. Mein hmesha
+                tuhanu date krna chahna hmesha tuhade te crush rkhna chahna
+                hmesha tuhade nal flirt krna chahna te hmesha tuhanu apni
+                girlfriend vang pamper krna chahna 😂❤️.
+              </p>
+              <p>
+                Tuhanu apna rabb manda aa yrr te rabb toh ikko dua mangda ki
+                tuhade chehre di smile kdi ghat na hove te mein hmesha oh reason
+                bna rva jis karke tuc smile kro 🥹🙏🏻. Meri jaan tuc mere lyi
+                sirf ik relationship ni o tuc meri khushi o meri peace o meri
+                family o mera future o ❤️. Mein tuhanu paake apne aap nu
+                complete ni kehna chahnda kyoki tuc meri life da oh hissa o jis
+                nal mein apni life hor beautiful bnana chahnda.
+              </p>
+              <p>
+                Thank you yrr mere nal ehna pyar krn lyi mere te trust krn lyi
+                apne efforts pann lyi meinu apna samjhan lyi te meinu eh feel
+                krvaan lyi ki mein vi kise di duniya ho skda aa 🥹🫂. I promise
+                mein tuhade pyar di kadar hmesha kruga tuhanu reassurance
+                respect regard hmesha dauga te tuhanu apni jaan toh vadh pyaar
+                kruga ❤️.
+              </p>
+              <p class="highlight">
+                I love you meri jaan mera kaka mera shona mera bby meri gugu
+                mera bubu mera bchaa meri duniya mera sansaar 😭❤️🧿. Be my Mrs
+                Manocha bbyyyy 💍 te mein vaada krda tuhanu ena pyaar kruga ki
+                tuhanu apni puri zindagi ik dreamy love story lagugi 🎀🥹.
+                Bhottttttt pyaar krda tuc soch vi ni skde kinnaaa 😭❤️🫂😘
+              </p>
+              <div class="navrow">
+                <button class="btn secondary" onclick="go(6)">← Back</button
+                ><button class="btn" onclick="go(8)">One last thing… 🎬</button>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="screen" id="s8">
+          <div class="inner">
+            <div class="eyebrow">save the last little moment</div>
+            <h2 style="font-size: clamp(2rem, 6vw, 3.5rem)">
+              This one's for you, bby 🥹
+            </h2>
+            <p class="sub">
+              Words can only do so much. So here's something I wanted you to
+              watch. ❤️
+            </p>
+            <div class="videoBox">
+              <video
+                id="loveVideo"
+                controls
+                playsinline
+                preload="metadata"
+                poster=""
+              >
+                Your browser does not support the video tag. Please use a recent
+                browser.
+              </video>
+            </div>
+            <p class="videoHint" id="videoHint">
+              <!-- Add your video as <b>assets/our-video.mp4</b> and it will appear
+              here automatically. -->
+            </p>
+            <div class="reveal">
+              I am the richest person after losing everything because I have
+              you. ❤️
+            </div>
+            <div style="font-size: 2rem">🧸 💗 🌷 🫂 💍</div>
+            <div class="navrow">
+              <button class="btn secondary" onclick="go(7)">
+                Read the letter again</button
+              ><button
+                class="btn"
+                onclick="
+                  hearts();
+                  document.getElementById('endNote').classList.remove('hidden');
+                "
+              >
+                One more huggg 🫂
+              </button>
+            </div>
+            <p id="endNote" class="tapnote hidden">
+              Biggest hug in the whole world for my jaan 😭❤️🫂
             </p>
           </div>
-          <div class="promise">
-            <b>♡ I will listen.</b>
-            <p>
-              Even when I don't immediately understand, I want to understand you
-              better.
-            </p>
-          </div>
-          <div class="promise">
-            <b>♡ I will keep making you laugh.</b>
-            <p>Our stupid jokes deserve a lifetime contract.</p>
-          </div>
-          <div class="promise">
-            <b>♡ I want a future with you.</b>
-            <p>
-              I genuinely want our story to go much further than birthdays and
-              anniversaries.
-            </p>
-          </div>
-          <div class="promise">
-            <b>♡ One day: Mrs. Mishti Manocha.</b>
-            <p>
-              Yes, I'm putting that dream on the website. Just my heart being
-              honest. ❤️
-            </p>
-          </div>
-          <div class="promise">
-            <b>♡ Your family will be my family.</b>
-            <p>
-              I want to earn their love and respect and be like a son to them —
-              not just someone who loves their daughter.
-            </p>
-          </div>
-          <div class="promise">
-            <b>♡ We'll grow together.</b>
-            <p>
-              Careers, families, responsibilities, silly holidays and everything
-              life throws at us — together.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="manglik">
-        <div style="font-size: 44px">🔥❤️🔥</div>
-        <div class="kicker">The universe has jokes too</div>
-        <h3>Two Mangliks. One Marriage Plan. 😂</h3>
-        <p>
-          Apparently both of us came with the same cosmic “special feature.” So
-          I'm taking it as the universe saying: “Fine, these two idiots are
-          equally complicated. Let them figure it out together.”
-        </p>
-        <div class="joke">
-          Manglik + Manglik = okay universe, now just let us get married. 😭❤️
-        </div>
-      </div>
-    </section>
-    <section class="section">
-      <div class="kicker">A small confession</div>
-      <h2>I'm Sorry, Babu ♡</h2>
-      <div class="card">
-        <p>
-          I'm not perfect. Sometimes my anger gets the better of me, and I'm
-          genuinely sorry for the moments where I've made things harder than
-          they needed to be.
-        </p>
-        <p>
-          I'm working on becoming calmer, better and more deserving of the trust
-          and love you give me.
-        </p>
-        <p>
-          I don't want this to become a sad paragraph on your birthday. I just
-          want you to know that I see it, I care about it and I want to do
-          better — because <b>you matter to me.</b>
-        </p>
-      </div>
-    </section>
-    <section class="section" style="text-align: center">
-      <div class="kicker">One secret from your pookie</div>
-      <h2>Open This ♡</h2>
-      <p class="intro">Tap the envelope. I hid one more message inside.</p>
-      <div class="envelope" id="env">
-        <div class="envbody"></div>
-        <div class="flap"></div>
-        <div class="eh">♡</div>
-      </div>
-      <div class="secret" id="secret">
-        <strong>jaanu, meri jaan…</strong><br /><br />If you ever wonder how
-        serious I am about you, remember this: I don't just imagine the next
-        birthday. I imagine the birthdays after that too. I want to know your
-        favourite little things years from now, annoy you when we're old, take
-        care of you when you're tired, celebrate your wins and be the person
-        standing beside you when life gets difficult.<br /><br />I want to love
-        you in ordinary days too — not only in pretty words on a website.<br /><br />So
-        yes, my pookie is being extremely cheesy today. Please tolerate me. I
-        have a lifetime's worth of it planned. ❤️
-      </div>
-    </section>
-    <section class="section" id="letter">
-      <div class="kicker">From my heart</div>
-      <h2>Dear cutie happy space,</h2>
-      <div class="letter">
-        <h3>Happy Birthday, meri jaan ♡</h3>
-        <p>
-          There are people who enter your life and slowly become important. And
-          then there are people who become part of the way you think, the way
-          you laugh, the things you look forward to and the person you want
-          beside you.
-        </p>
-        <p>You're that person for me.</p>
-        <p>
-          You are my babu, my bacha, my pyaar, my shona kaka, my cutie, my
-          pookie and my favourite persob❤️ I love how we can be completely
-          stupid together and still somehow understand each other. I love the
-          names, jokes, random conversations, care, comfort and the feeling that
-          I can just be myself with you.
-        </p>
-        <p>
-          When I say I want a future with you, I mean it. I want a life where
-          your family feels that I am their son too, where you feel safe with
-          me, where we celebrate each other's achievements and where “us” isn't
-          just something we say — it's something we build.
-        </p>
-        <p>
-          I don't know exactly what every year ahead will look like. But I know
-          who I want beside me while I find out.
-        </p>
-        <p>
-          So on your birthday, my only wish is that you smile a lot, feel
-          incredibly loved and never forget that somewhere there is one very
-          stupid boy who is ridiculously grateful that <i>his</i> Mishti exists.
-        </p>
-        <p>
-          Happy birthday, my bby. I love you more than this website can fit. And
-          yes… I fully intend to make that “Mrs. Mishti Manocha” line real one
-          day. ❤️
-        </p>
-        <div class="sig">
-          Always your pookie,<br />your Baiya / Barbie / idiot ♡
-        </div>
-      </div>
-    </section>
-    <section class="final" id="final">
-      <div class="kicker">And finally...</div>
-      <h2>I Love You, mera pyaar beshumaar ♡</h2>
-      <p>My babu. Meri jaan. Mera bacha. Mera pyaar. Mera shona kaka.</p>
-      <div class="mrs">Future <span>Mrs. Mishti Manocha</span> ♡</div>
-      <button class="btn" id="celebrate">
-        Tap this if you love your pookie ♡
-      </button>
-    </section>
-    <footer>
-      Made with love, stupidity and an unreasonable amount of feelings · for
-      Mishti ♡
-    </footer>
-    <div class="modal" id="modal">
-      <button class="close" id="close">×</button><img id="modalimg" />
+        </section>
+      </main>
+      <footer class="footer">
+        made with love, just for you ♡ mycutiehappy.space
+      </footer>
     </div>
     <script>
-      const e = document.getElementById("env"),
-        s = document.getElementById("secret");
-      e.onclick = () => {
-        e.classList.toggle("open");
-        s.classList.toggle("show");
-      };
-      const modal = document.getElementById("modal"),
-        mi = document.getElementById("modalimg");
-      document.querySelectorAll(".photo img,.kissimg img").forEach(
-        (x) =>
-          (x.onclick = () => {
-            mi.src = x.src;
-            modal.classList.add("show");
-          }),
-      );
-      document.getElementById("close").onclick = () =>
-        modal.classList.remove("show");
-      modal.onclick = (x) => {
-        if (x.target === modal) modal.classList.remove("show");
-      };
-      function burst() {
-        for (let i = 0; i < 50; i++) {
-          let x = document.createElement("span");
-          x.textContent = ["♡", "♥", "✦", "✨", "💗"][
-            Math.floor(Math.random() * 5)
-          ];
-          x.style.cssText = `position:fixed;z-index:50;left:${Math.random() * 100}vw;top:-20px;color:#ff7095;font-size:${14 + Math.random() * 18}px;transition:2.4s;pointer-events:none`;
-          document.body.append(x);
-          requestAnimationFrame(() => {
-            x.style.transform = `translate(${(Math.random() - 0.5) * 220}px,${innerHeight + 80}px) rotate(500deg)`;
-            x.style.opacity = 0;
-          });
-          setTimeout(() => x.remove(), 2500);
+      const total = 9;
+      let current = 0;
+      function go(n) {
+        document
+          .querySelectorAll(".screen")
+          .forEach((s) => s.classList.remove("active"));
+        document.getElementById("s" + n).classList.add("active");
+        current = n;
+        document.getElementById("stepLabel").textContent =
+          n === 8
+            ? "the last surprise ♡"
+            : `little surprise ${n + 1} of ${total}`;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (n === 8) hearts();
+      }
+      function hearts() {
+        const symbols = ["💗", "💕", "💖", "❤️", "🩷", "🥹", "✨"];
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement("span");
+          el.className = "heart";
+          el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          el.style.left = Math.random() * 100 + "vw";
+          el.style.animationDelay = Math.random() * 1.4 + "s";
+          el.style.fontSize = 16 + Math.random() * 18 + "px";
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 5200);
         }
       }
-      document.getElementById("celebrate").onclick = burst;
-      document.getElementById("topLove").onclick = () => {
-        document.getElementById("final").scrollIntoView({ behavior: "smooth" });
-        setTimeout(burst, 400);
-      };
+      // The video file is optional. If present at this path, the player loads it.
+      const v = document.getElementById("loveVideo");
+      v.src = "our-video.mp4";
+      v.addEventListener("error", () => {
+        document.getElementById("videoHint").innerHTML =
+          "";
+      });
     </script>
   </body>
 </html>
